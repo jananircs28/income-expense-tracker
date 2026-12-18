@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PERSONAL FINANCE</p>
+      <h1>MoneyTrack</h1>
+      <p class="subtitle">A simple way to understand where your money goes.</p>
+    </div>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Toggle dark mode">☾</button>
+  </header>
+
+  <main class="container">
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card income-card">
+        <p>Total Income</p><h2 id="totalIncome">₹0.00</h2><span>Money received</span>
+      </article>
+      <article class="summary-card expense-card">
+        <p>Total Expenses</p><h2 id="totalExpense">₹0.00</h2><span>Money spent</span>
+      </article>
+      <article class="summary-card balance-card">
+        <p>Available Balance</p><h2 id="balance">₹0.00</h2><span>Income minus expenses</span>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel">
+        <h2 id="formHeading">Add a transaction</h2>
+        <form id="transactionForm" novalidate>
+          <label for="description">Description</label>
+          <input id="description" type="text" placeholder="e.g. Part-time salary" required>
+
+          <label for="amount">Amount (₹)</label>
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 1500" required>
+
+          <label for="type">Transaction type</label>
+          <select id="type" required>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Salary</option><option>Allowance</option><option>Food</option>
+            <option>Travel</option><option>Shopping</option><option>Education</option>
+            <option>Bills</option><option>Other</option>
+          </select>
+
+          <label for="date">Date</label>
+          <input id="date" type="date" required>
+
+          <p id="errorMessage" class="error" role="alert"></p>
+          <div class="form-actions">
+            <button class="primary-btn" id="submitBtn" type="submit">Add Transaction</button>
+            <button class="secondary-btn hidden" id="cancelEdit" type="button">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel transactions-panel">
+        <div class="list-heading">
+          <div><h2>Transaction History</h2><p class="muted">Your recent income and expenses</p></div>
+          <select id="filter" aria-label="Filter transactions">
+            <option value="all">All</option><option value="income">Income</option><option value="expense">Expenses</option>
+          </select>
+        </div>
+        <div id="transactionList" class="transaction-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>MoneyTrack · Track smarter, spend wiser</footer>
+  <script src="script.js"></script>
+</body>
+</html>
